@@ -460,7 +460,7 @@ function ccField(name,ph){
   return '<div class="eq-f" data-f="'+name+'"><label>'+(name==='mobile'?'Mobile Number':'WhatsApp Number')+'</label><div class="eq-phone"><div class="cc"><i class="flag"></i><select data-cc aria-label="Country code">'+DIAL.map(function(d){return '<option value="'+d[0]+'">'+d[0]+'</option>'}).join('')+'</select><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></div><input name="'+name+'" inputmode="tel" placeholder="'+ph+'" autocomplete="off"></div><span class="msg">Please enter a valid number</span></div>';
 }
 var VSKILLS=['Design','Creative','Photography','Video','Technology','Software','Writing','Content','Finance','Legal','Management','Operations'];
-var VCENTERS=[['Isha Yoga Center','Coimbatore','Tamil Nadu','India'],['Sadhguru Sannidhi','Bengaluru','Karnataka','India'],['Isha Yoga Center','Chennai','Tamil Nadu','India'],['Isha Yoga Center','Hyderabad','Telangana','India'],['Isha Yoga Center','Delhi','Delhi','India'],['Isha Yoga Center','Mumbai','Maharashtra','India'],['Isha Yoga Center','Pune','Maharashtra','India'],['Isha Yoga Center','Kochi','Kerala','India'],['Isha Yoga Center','Kolkata','West Bengal','India'],['Isha Yoga Center','Ahmedabad','Gujarat','India'],['Isha Institute of Inner-sciences','McMinnville','Tennessee','USA'],['Isha Yoga Center','Los Angeles','California','USA'],['Isha Yoga Center','London','England','UK'],['Isha Yoga Center','Singapore','Singapore','Singapore'],['Isha Yoga Center','Sydney','New South Wales','Australia']];
+var VSTATES=['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 function vChips(list){return list.map(function(x){return '<button type="button" class="vpill" role="checkbox" aria-checked="false" data-v="'+esc(x)+'" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
 function showEnquiry(name,fromQuiz){
   enqMode=true;enqFromQuiz=!!fromQuiz;
@@ -483,9 +483,9 @@ function showEnquiry(name,fromQuiz){
    +'<div class="eq-f" data-f="skills"><label>Where can you contribute?</label><div class="vrow" data-group="skills">'+vChips(VSKILLS)+'</div><span class="msg">Please select at least one area</span></div>'
    +'</div></div>'
    +'<div class="vx" data-for="local"><div class="vx-in">'
-   +'<div class="eq-f" data-f="center"><label>Select your preferred center</label><div class="vsel"><button type="button" class="vsel-btn" id="vcBtn" aria-haspopup="listbox" aria-expanded="false"><span class="vsel-val">Select</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></button>'
-   +'<div class="vsel-pop" id="vcPop"><div class="vsel-search"><input type="text" id="vcQ" placeholder="Search by city or state" autocomplete="off" aria-label="Search centers by city or state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></div><ul class="vsel-list" id="vcList" role="listbox" data-lenis-prevent></ul></div></div>'
-   +'<input type="hidden" name="center"><span class="msg">Please select a center</span></div>'
+   +'<div class="eq-f" data-f="pstate"><label>Select your preferred state</label><div class="vsel"><button type="button" class="vsel-btn" id="vcBtn" aria-haspopup="listbox" aria-expanded="false"><span class="vsel-val">Select</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></button>'
+   +'<div class="vsel-pop" id="vcPop"><div class="vsel-search"><input type="text" id="vcQ" placeholder="Search state" autocomplete="off" aria-label="Search states"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></div><ul class="vsel-list" id="vcList" role="listbox" data-lenis-prevent></ul></div></div>'
+   +'<input type="hidden" name="pstate"><span class="msg">Please select a state</span></div>'
    +'</div></div>'
    +'</form><div class="eq-thanks" id="sheetThanks"><h3>Namaskaram, thank you.</h3><p>We have noted your interest in <b>'+esc(name)+'</b>. Our team will reach out to you soon.<br><em>(Prototype: nothing was sent.)</em></p></div></div>';
   sFoot.style.display='block';
@@ -508,7 +508,7 @@ function showEnquiry(name,fromQuiz){
     s.addEventListener('change',upd);upd();
   });
   /* volunteering type: two pills, each reveals its own follow-up */
-  var vq=$('[data-f=vtype]',f),vHid=$('[name=vtype]',f),cHid=$('[name=center]',f);
+  var vq=$('[data-f=vtype]',f),vHid=$('[name=vtype]',f),cHid=$('[name=pstate]',f);
   $$('.vpill[data-type]',f).forEach(function(b){b.addEventListener('click',function(){
     $$('.vpill[data-type]',f).forEach(function(o){var on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-checked',on)});
     vHid.value=b.dataset.type;vq.classList.remove('err');
@@ -521,11 +521,10 @@ function showEnquiry(name,fromQuiz){
   })});
   /* searchable centre dropdown */
   var vcBtn=$('#vcBtn',f),vcPop=$('#vcPop',f),vcQ=$('#vcQ',f),vcList=$('#vcList',f);
-  function vcLabel(c){return c[0]+', '+c[1]+', '+c[2]+', '+c[3]}
   function vcRender(q){
     q=(q||'').trim().toLowerCase();
-    var r=VCENTERS.filter(function(c){return !q||vcLabel(c).toLowerCase().indexOf(q)>-1});
-    vcList.innerHTML=r.length?r.map(function(c){var l=vcLabel(c);return '<li role="option" tabindex="-1" data-val="'+esc(l)+'"'+(cHid.value===l?' class="on" aria-selected="true"':'')+'><b>'+esc(c[1])+'</b>, '+esc(c[2])+', '+esc(c[3])+'<small>'+esc(c[0])+'</small></li>'}).join(''):'<li class="none">No center found. Try another city or state.</li>';
+    var r=VSTATES.filter(function(c){return !q||c.toLowerCase().indexOf(q)>-1});
+    vcList.innerHTML=r.length?r.map(function(c){return '<li role="option" tabindex="-1" data-val="'+esc(c)+'"'+(cHid.value===c?' class="on" aria-selected="true"':'')+'>'+esc(c)+'</li>'}).join(''):'<li class="none">No state found. Try another name.</li>';
   }
   function vcOpen(){vcRender('');vcQ.value='';vcPop.classList.add('open');vcBtn.classList.add('open');vcBtn.setAttribute('aria-expanded','true');setTimeout(function(){vcQ.focus()},50)}
   function vcClose(){vcPop.classList.remove('open');vcBtn.classList.remove('open');vcBtn.setAttribute('aria-expanded','false')}
@@ -533,7 +532,7 @@ function showEnquiry(name,fromQuiz){
   vcQ.addEventListener('input',function(){vcRender(vcQ.value)});
   vcList.addEventListener('click',function(ev){var li=ev.target.closest('li[data-val]');if(!li)return;
     cHid.value=li.dataset.val;$('.vsel-val',vcBtn).textContent=li.dataset.val;vcBtn.classList.add('has');
-    $('[data-f=center]',f).classList.remove('err');vcClose()});
+    $('[data-f=pstate]',f).classList.remove('err');vcClose()});
   f.addEventListener('click',function(ev){if(!ev.target.closest('.vsel'))vcClose()});
   $$('input,select',f).forEach(function(i){i.addEventListener('input',function(){var w=i.closest('.eq-f');if(w)w.classList.remove('err')});i.addEventListener('change',function(){var w=i.closest('.eq-f');if(w)w.classList.remove('err')})});
   f.addEventListener('submit',function(e){
@@ -547,7 +546,7 @@ function showEnquiry(name,fromQuiz){
     var vt=vHid.value;
     if(!vt){vq.classList.add('err');ok=false}
     if(vt==='remote'&&!$$('[data-group=skills] .vpill.on',f).length){$('[data-f=skills]',f).classList.add('err');ok=false}
-    if(vt==='local'&&!cHid.value){$('[data-f=center]',f).classList.add('err');ok=false}
+    if(vt==='local'&&!cHid.value){$('[data-f=pstate]',f).classList.add('err');ok=false}
     var wa=$('[name=whatsapp]',f).value.trim();
     if(wa&&!/^[0-9 ]{6,14}$/.test(wa)){$('[data-f=whatsapp]',f).classList.add('err');ok=false}
     if(!ok){var first=$('.eq-f.err',f);if(first)first.scrollIntoView({block:'center',behavior:'smooth'});return}
