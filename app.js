@@ -127,9 +127,9 @@ var ITEMS={
  yoga:[
   {t:'Ashram Karma Sadhana',img:IM.a,d:'Have a profound experience of a Yoga Center and deepen your sense of involvement.',dur:'Flexible Duration - Min. 5 Days',loc:'Isha Yoga Center Coimbatore|Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person','Online'],cta:'Know More'},
   {t:'Prana Danam',img:IM.b,d:'Experience an intense and fulfilling journey of preparing and serving food to spiritual seekers through Karma Sadhana.',dur:'Fixed Duration - 11 Days',loc:'Isha Yoga Centre Coimbatore',elig:IEC,tags:['In-Person'],cta:'Know More'},
+  {t:'Longterm Karma Sadhana',img:IM.c,d:'Contribute to Sadhguru’s projects and take up key responsibilities in Isha initiatives',dur:'Flexible Duration',loc:'Isha Yoga Center Coimbatore,|Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person'],cta:'Register Now'},
   {t:'Sannidhi Seva',img:IM.c,d:'Immerse yourself in a 360° experience of Sadhguru Sannidhi through intense and structured Karma Sadhana.',dur:'Fixed Duration - 10 Days',loc:'Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person'],cta:'Register Now'},
-  {t:'Weekend Karma Sadhana',img:IM.c,d:'Be part of creating a conducive environment for seekers over the weekends.',dur:'Fixed Duration - 2 Days',loc:'Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person'],cta:'Register Now'},
-  {t:'Longterm Karma Sadhana',img:IM.c,d:'Contribute to Sadhguru’s projects and take up key responsibilities in Isha initiatives',dur:'Flexible Duration',loc:'Isha Yoga Center Coimbatore,|Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person'],cta:'Register Now'}
+  {t:'Weekend Karma Sadhana',img:IM.c,d:'Be part of creating a conducive environment for seekers over the weekends.',dur:'Fixed Duration - 2 Days',loc:'Sadhguru Sannidhi Bengaluru',elig:IEC,tags:['In-Person'],cta:'Register Now'}
  ],
  events:[
   {t:'Isha Gramotsavam Volunteering',img:IM.a,d:'Bharat’s biggest rural sports festival, reviving the rural spirit through community, tradition, and healthy competition.',dur:'Flexible Duration',loc:'Multiple locations across India',tags:['In-Person','Online'],cta:'Know More'},
@@ -459,9 +459,17 @@ function opts(list,ph){return '<option value="" disabled selected hidden>'+ph+'<
 function ccField(name,ph){
   return '<div class="eq-f" data-f="'+name+'"><label>'+(name==='mobile'?'Mobile Number':'WhatsApp Number')+'</label><div class="eq-phone"><div class="cc"><i class="flag"></i><select data-cc aria-label="Country code">'+DIAL.map(function(d){return '<option value="'+d[0]+'">'+d[0]+'</option>'}).join('')+'</select><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></div><input name="'+name+'" inputmode="tel" placeholder="'+ph+'" autocomplete="off"></div><span class="msg">Please enter a valid number</span></div>';
 }
-var VSKILLS=['Design','Creative','Photography','Video','Technology','Software','Writing','Content','Finance','Legal','Management','Operations'];
+var SKILL_UI='pills'; /* 'pills' = chips with See more / See less; 'dropdown' = searchable multi-select */
+var VSKILLS=['Design & Creative','Technology & Software','Photography & Video','Writing & Content','Finance','Legal','Management','Operations','Sales','Marketing','Human Resources','Social Media','Event Management','Translation','Teaching & Training','Healthcare & Wellness','Architecture & Construction','Agriculture & Gardening','Customer Support','Data & Research'];
+var VSKILLS_SHOW=11;
 var VSTATES=['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 function vChips(list){return list.map(function(x){return '<button type="button" class="vpill" role="checkbox" aria-checked="false" data-v="'+esc(x)+'" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
+function skillsUI(){
+  if(SKILL_UI==='dropdown')return '<div class="vsel" id="skSel"><button type="button" class="vsel-btn" id="skBtn" aria-haspopup="listbox" aria-expanded="false"><span class="vsel-val">Select</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></button>'
+   +'<div class="vsel-pop" id="skPop"><div class="vsel-search"><input type="text" id="skQ" placeholder="Search skill" autocomplete="off" aria-label="Search skills"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></div><ul class="vsel-list vsel-multi" id="skList" role="listbox" aria-multiselectable="true" data-lenis-prevent></ul></div></div>';
+  var first=VSKILLS.slice(0,VSKILLS_SHOW),rest=VSKILLS.slice(VSKILLS_SHOW);
+  return '<div class="vrow" data-group="skills">'+vChips(first)+'</div><div class="vrow vmore-wrap" data-group="skills" id="skMore" hidden>'+vChips(rest)+'</div><button type="button" class="vmore" id="skToggle" aria-expanded="false"><span>See more</span><i aria-hidden="true">+</i></button>';
+}
 function showEnquiry(name,fromQuiz){
   enqMode=true;enqFromQuiz=!!fromQuiz;
   sheet.classList.add('eq');sheet.classList.remove('qz','qr');
@@ -476,15 +484,15 @@ function showEnquiry(name,fromQuiz){
    +'<div class="eq-f sel"><label>City</label><div class="eq-sel"><select name="city">'+opts([],'Select City')+'</select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div></div>'
    +'<div class="eq-f"><label>Pin Code</label><input name="pin" inputmode="numeric" placeholder="Enter Pin Code" autocomplete="off"></div>'
    +'<div class="eq-f vq" data-f="vtype"><label id="vtLbl">How would you like to volunteer?</label><div class="vrow" role="radiogroup" aria-labelledby="vtLbl">'
-   +'<button type="button" class="vpill" role="radio" aria-checked="false" data-type="remote" data-t="Remotely">Remotely</button>'
+   +'<button type="button" class="vpill" role="radio" aria-checked="false" data-type="remote" data-t="From Home">From Home</button>'
    +'<button type="button" class="vpill" role="radio" aria-checked="false" data-type="local" data-t="At a Local Center">At a Local Center</button></div>'
    +'<input type="hidden" name="vtype"><span class="msg">Please choose how you would like to volunteer</span></div>'
    +'<div class="vx" data-for="remote"><div class="vx-in">'
-   +'<div class="eq-f" data-f="skills"><label>Where can you contribute?</label><div class="vrow" data-group="skills">'+vChips(VSKILLS)+'</div><span class="msg">Please select at least one area</span></div>'
+   +'<div class="eq-f" data-f="skills"><label>Select your skills</label>'+skillsUI()+'<span class="msg">Please select at least one skill</span></div>'
    +'</div></div>'
    +'<div class="vx" data-for="local"><div class="vx-in">'
    +'<div class="eq-f" data-f="pstate"><label>Select your preferred state</label><div class="vsel"><button type="button" class="vsel-btn" id="vcBtn" aria-haspopup="listbox" aria-expanded="false"><span class="vsel-val">Select</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></button>'
-   +'<div class="vsel-pop" id="vcPop"><div class="vsel-search"><input type="text" id="vcQ" placeholder="Search state" autocomplete="off" aria-label="Search states"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></div><ul class="vsel-list" id="vcList" role="listbox" data-lenis-prevent></ul></div></div>'
+   +'<div class="vsel-pop" id="vcPop"><div class="vsel-search"><input type="text" id="vcQ" placeholder="Search" autocomplete="off" aria-label="Search states"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></div><ul class="vsel-list" id="vcList" role="listbox" data-lenis-prevent></ul></div></div>'
    +'<input type="hidden" name="pstate"><span class="msg">Please select a state</span></div>'
    +'</div></div>'
    +'</form><div class="eq-thanks" id="sheetThanks"><h3>Namaskaram, thank you.</h3><p>We have noted your interest in <b>'+esc(name)+'</b>. Our team will reach out to you soon.<br><em>(Prototype: nothing was sent.)</em></p></div></div>';
@@ -515,10 +523,37 @@ function showEnquiry(name,fromQuiz){
     $$('.vx',f).forEach(function(x){var on=x.dataset.for===b.dataset.type;x.classList.toggle('open',on);$$('.eq-f',x).forEach(function(w){w.classList.remove('err')})});
     if(b.dataset.type!=='local')vcClose();
   })});
-  $$('[data-group=skills] .vpill',f).forEach(function(c){c.addEventListener('click',function(){
-    var on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-checked',on);
-    $('[data-f=skills]',f).classList.remove('err');
-  })});
+  var skSelected=[];
+  function skGet(){return SKILL_UI==='dropdown'?skSelected.slice():$$('[data-group=skills] .vpill.on',f).map(function(x){return x.dataset.v})}
+  if(SKILL_UI==='dropdown'){
+    var skBtn=$('#skBtn',f),skPop=$('#skPop',f),skQ=$('#skQ',f),skList=$('#skList',f);
+    var skRender=function(q){
+      q=(q||'').trim().toLowerCase();
+      var r=VSKILLS.filter(function(c){return !q||c.toLowerCase().indexOf(q)>-1});
+      skList.innerHTML=r.length?r.map(function(c){var on=skSelected.indexOf(c)>-1;return '<li role="option" tabindex="-1" data-val="'+esc(c)+'" aria-selected="'+on+'"'+(on?' class="on"':'')+'><i class="cbx"></i><span>'+esc(c)+'</span></li>'}).join(''):'<li class="none">No skill found. Try another word.</li>';
+    };
+    var skLabel=function(){var v=$('.vsel-val',skBtn);if(!skSelected.length){v.textContent='Select';skBtn.classList.remove('has')}else{v.textContent=skSelected.join(', ');skBtn.classList.add('has')}};
+    var skOpen=function(){skRender('');skQ.value='';skPop.classList.add('open');skBtn.classList.add('open');skBtn.setAttribute('aria-expanded','true');setTimeout(function(){skQ.focus()},50)};
+    var skClose=function(){skPop.classList.remove('open');skBtn.classList.remove('open');skBtn.setAttribute('aria-expanded','false')};
+    skBtn.addEventListener('click',function(){skPop.classList.contains('open')?skClose():skOpen()});
+    skQ.addEventListener('input',function(){skRender(skQ.value)});
+    skList.addEventListener('click',function(ev){var li=ev.target.closest('li[data-val]');if(!li)return;
+      var v=li.dataset.val,i=skSelected.indexOf(v);if(i>-1)skSelected.splice(i,1);else skSelected.push(v);
+      li.classList.toggle('on',i<0);li.setAttribute('aria-selected',i<0);skLabel();$('[data-f=skills]',f).classList.remove('err')});
+    f.addEventListener('click',function(ev){if(!ev.target.closest('#skSel'))skClose()});
+    var vtClose=skClose;
+  }else{
+    $$('[data-group=skills] .vpill',f).forEach(function(c){c.addEventListener('click',function(){
+      var on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-checked',on);
+      $('[data-f=skills]',f).classList.remove('err');
+    })});
+    var skToggle=$('#skToggle',f),skMore=$('#skMore',f);
+    skToggle.addEventListener('click',function(){
+      var open=skMore.hasAttribute('hidden');
+      if(open)skMore.removeAttribute('hidden');else skMore.setAttribute('hidden','');
+      skToggle.setAttribute('aria-expanded',open);$('span',skToggle).textContent=open?'See less':'See more';$('i',skToggle).textContent=open?'\u2212':'+';
+    });
+  }
   /* searchable centre dropdown */
   var vcBtn=$('#vcBtn',f),vcPop=$('#vcPop',f),vcQ=$('#vcQ',f),vcList=$('#vcList',f);
   function vcRender(q){
@@ -545,12 +580,12 @@ function showEnquiry(name,fromQuiz){
     chk('country',function(v){return !!v});
     var vt=vHid.value;
     if(!vt){vq.classList.add('err');ok=false}
-    if(vt==='remote'&&!$$('[data-group=skills] .vpill.on',f).length){$('[data-f=skills]',f).classList.add('err');ok=false}
+    if(vt==='remote'&&!skGet().length){$('[data-f=skills]',f).classList.add('err');ok=false}
     if(vt==='local'&&!cHid.value){$('[data-f=pstate]',f).classList.add('err');ok=false}
     var wa=$('[name=whatsapp]',f).value.trim();
     if(wa&&!/^[0-9 ]{6,14}$/.test(wa)){$('[data-f=whatsapp]',f).classList.add('err');ok=false}
     if(!ok){var first=$('.eq-f.err',f);if(first)first.scrollIntoView({block:'center',behavior:'smooth'});return}
-    var sum=vt==='remote'?'Remotely ('+$$('[data-group=skills] .vpill.on',f).map(function(x){return x.dataset.v}).join(', ')+')':'At a local center ('+cHid.value+')';
+    var sum=vt==='remote'?'From home ('+skGet().join(', ')+')':'At a local center ('+cHid.value+')';
     $('#sheetThanks p').insertAdjacentHTML('beforeend','<br><br>Volunteering preference: <b>'+esc(sum)+'</b>');
     f.style.display='none';$('#sheetThanks').style.display='block';
     sFoot.innerHTML='<button class="final" type="button" id="eqDone">Done</button>';
